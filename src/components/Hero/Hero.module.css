@@ -177,7 +177,7 @@
 
 @media (max-width: 768px) {
   .bannerImage {
-    height: clamp(380px, 80vw, 520px);
+    height: auto;
     aspect-ratio: 4 / 5;
     object-position: center;
   }
