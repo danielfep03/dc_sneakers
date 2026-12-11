@@ -1,5 +1,5 @@
 import { Analytics } from '@vercel/analytics/react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, ScrollRestoration } from 'react-router-dom'
 
 import CartDrawer from '@/components/CartDrawer/CartDrawer'
 import DiscountPopup from '@/components/DiscountPopup/DiscountPopup'
@@ -27,6 +27,7 @@ export default function Layout () {
       <DiscountPopup />
       <SizeGuideModal />
       <Analytics />
+      <ScrollRestoration />
     </>
   )
 }
