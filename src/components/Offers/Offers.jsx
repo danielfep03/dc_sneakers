@@ -1,4 +1,5 @@
 import { useProducts } from '@/hooks/useCatalog'
+import { trackClarityEvent } from '@/lib/clarity'
 import { pickDefaultSelection } from '@/services/productService'
 import { useCartStore } from '@/stores/cartStore'
 import { formatPrice } from '@/utils/formatPrice'
@@ -18,6 +19,7 @@ export default function Offers () {
     const selection = pickDefaultSelection(product)
     if (!selection) return // agotado
     addItem(product, selection.size, selection.color, 1)
+    trackClarityEvent('home_offer_quick_add')
     toggleCart(true)
   }
 
@@ -28,7 +30,11 @@ export default function Offers () {
           <h2 className={styles.sectionTitle}>OFERTAS LIMITADAS</h2>
           <span className={styles.titleArrow}>→</span>
         </div>
-        <Link to='/categorias?tag=sale' className={styles.viewAllLink}>
+        <Link
+          to='/categorias?tag=sale'
+          className={styles.viewAllLink}
+          onClick={() => trackClarityEvent('home_offers_view_all')}
+        >
           VER TODAS <span>→</span>
         </Link>
       </div>
@@ -43,6 +49,7 @@ export default function Offers () {
               key={product.id}
               to={`/product/${product.id}`}
               className={styles.card}
+              onClick={() => trackClarityEvent('home_offer_product_click')}
             >
               <div className={styles.imageWrapper}>
                 <img

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
+import { setClarityTag, trackClarityEvent } from '@/lib/clarity'
 import styles from './Hero.module.css'
 
 const Desktop1 = '/WEB_1.webp'
@@ -101,6 +102,10 @@ export default function Hero () {
               className={styles.slide}
               aria-label={slide.title}
               tabIndex={currentSlide === idx ? 0 : -1}
+              onClick={() => {
+                setClarityTag('hero_slide_clicked', slide.id)
+                trackClarityEvent('home_hero_click')
+              }}
             >
               <picture className={styles.pictureWrapper}>
                 <source

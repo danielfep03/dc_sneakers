@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { setClarityTag, trackClarityEvent } from '@/lib/clarity'
 import styles from './GenderCategories.module.css'
 
 export default function GenderCategories () {
@@ -31,6 +32,10 @@ export default function GenderCategories () {
               to={cat.path}
               className={styles.card}
               aria-label={`Ver colección para ${cat.title}`}
+              onClick={() => {
+                setClarityTag('home_gender_clicked', cat.id)
+                trackClarityEvent('home_gender_click')
+              }}
             >
               <div className={styles.imageWrapper}>
                 <img
