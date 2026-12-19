@@ -17,7 +17,7 @@ function isLocalHostname () {
 export function initClarity () {
   if (initialized || typeof window === 'undefined' || typeof document === 'undefined') return
 
-  const projectId = (import.meta.env.VITE_CLARITY_PROJECT_ID || '').trim()
+  const projectId = (import.meta.env.VITE_CLARITY_PROJECT_ID || 'zvor7g6qsx').trim()
   const allowLocalDebug = import.meta.env.VITE_CLARITY_DEBUG === 'true'
 
   if (!projectId) return
