@@ -3,7 +3,6 @@ import { useEffect } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 
 import CartDrawer from '@/components/CartDrawer/CartDrawer'
-import DiscountPopup from '@/components/DiscountPopup/DiscountPopup'
 import Footer from '@/components/Footer/Footer'
 import Header from '@/components/Header/Header'
 import SizeGuideModal from '@/components/product/SizeGuideModal'
@@ -36,7 +35,6 @@ export default function Layout () {
         <SalesNotificationToast />
       </div>
       <WhatsAppButton />
-      <DiscountPopup />
       <SizeGuideModal />
       <Analytics />
       <ScrollRestoration />
